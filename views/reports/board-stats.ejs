@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Board Statistics - Bach Khoa Trello</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../layouts/layout'); %>
+
+  <main class="main">
+    <section class="boards-header">
+      <h1>Board statistics</h1>
+
+      <form method="get" action="/reports/board-stats" class="filter-form">
+        <select name="workspaceId">
+          <option value="all" <%= workspaceId === 'all' ? 'selected' : '' %>>
+            All workspaces
+          </option>
+          <% workspaces.forEach(w => { %>
+            <option
+              value="<%= w.id %>"
+              <%= workspaceId === String(w.id) ? 'selected' : '' %>>
+              <%= w.name %>
+            </option>
+          <% }) %>
+        </select>
+
+        <button type="submit" class="btn-primary">Filter</button>
+      </form>
+    </section>
+
+    <section class="report-table">
+      <% if (stats.length === 0) { %>
+        <p>No data.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Board</th>
+              <th>Total lists</th>
+              <th>Total cards</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% stats.forEach(row => { %>
+              <tr>
+                <td><%= row.board_name %></td>
+                <td><%= row.total_lists %></td>
+                <td><%= row.total_cards %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login – Bach Khoa Trello</title>
+
+  <!-- CSS login riêng -->
+  <link rel="stylesheet" href="/css/login.css" />
+</head>
+
+<body class="login-page">
+  
+  <div class="login-wrapper">
+    <div class="login-box">
+      <div class="login-logo">Bach Khoa Trello</div>
+
+      <h2 class="login-title">Sign in</h2>
+
+      <% if (error) { %>
+        <div class="login-error"><%= error %></div>
+      <% } %>
+
+      <form method="post" action="/login" class="login-form">
+
+        <label class="input-label">Username</label>
+        <input type="text" name="username" class="input-field" required />
+
+        <label class="input-label">Password</label>
+        <input type="password" name="password" class="input-field" required />
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

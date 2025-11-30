@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Board - <%= board.name %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../layouts/layout'); %>
+
+  <main class="main">
+    <section class="board-edit">
+      <h1>Edit Board</h1>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form method="post" action="/boards/<%= board.id %>/update" class="board-form">
+        <div class="form-row">
+          <label>Name</label>
+          <input type="text" name="name" value="<%= board.name %>" required />
+        </div>
+
+        <div class="form-row">
+          <label>Workspace</label>
+          <select name="workspaceId" required>
+            <% workspaces.forEach(w => { %>
+              <option
+                value="<%= w.id %>"
+                <%= String(board.workspace_id) === String(w.id) ? 'selected' : '' %>>
+                <%= w.name %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Description</label>
+          <textarea name="description" rows="3"><%= board.description || '' %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Save changes</button>
+          <a href="/boards" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

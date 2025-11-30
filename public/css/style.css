@@ -1,0 +1,338 @@
+/* =============================
+   GLOBAL (LIGHT THEME)
+   ============================= */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: linear-gradient(135deg, #78a6ff, #c084fc, #f9a8d4);
+  background-attachment: fixed;
+  color: #1e293b;
+}
+
+/* =============================
+   HEADER
+   ============================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: white;
+  border-bottom: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.nav a {
+  margin-left: 1rem;
+  color: #fff;
+  opacity: 0.95;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.logout-btn {
+  margin-left: 1rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* =============================
+   MAIN
+   ============================= */
+
+.main {
+  padding: 1.5rem;
+}
+
+/* =============================
+   ALERTS
+   ============================= */
+
+.alert {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.alert-error {
+  background: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+
+.alert-success {
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+}
+
+/* =============================
+   BUTTONS
+   ============================= */
+
+.btn-primary {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: #0c66e4;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: #0953b8;
+}
+
+.btn-secondary {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: #e2e8f0;
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.btn-danger {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* =============================
+   FORMS
+   ============================= */
+
+.filter-form input,
+.filter-form select,
+.board-form input,
+.board-form textarea,
+.board-form select {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #1e293b;
+}
+
+.filter-form button {
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: #0c66e4;
+  color: white;
+  cursor: pointer;
+}
+
+/* =============================
+   BOARDS LIST PAGE
+   ============================= */
+
+.boards-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.boards-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.boards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* BOARD CARD */
+.board-card {
+  display: block;
+  background: #ffffffdd;
+  backdrop-filter: blur(6px);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  transition: 0.25s ease-out;
+}
+
+.board-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.board-card .board-desc {
+  color: #475569;
+}
+
+.board-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* CREATE / EDIT BOX */
+.board-create,
+.board-edit {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e2e8f0;
+}
+
+/* =============================
+   BOARD DETAIL (LISTS + CARDS)
+   ============================= */
+
+.board-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+
+/* LIST COLUMN */
+.column {
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  min-width: 280px;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.10);
+}
+
+.column-header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* CARD */
+.column-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.empty-column {
+  color: #64748b;
+}
+
+/* ADD LIST COLUMN */
+.column-add {
+  opacity: 0.8;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.column-add:hover {
+  opacity: 1;
+}
+
+/* =============================
+   REPORT TABLE
+   ============================= */
+
+.report-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+}
+
+.report-table th {
+  background: #e2e8f0;
+}
+/* =============================
+   BOARD CARD TEXT FIX
+   ============================= */
+
+/* Bỏ gạch dưới cho toàn bộ link trong board-card */
+.board-card a,
+.board-card a:visited {
+  text-decoration: none !important;
+  color: #0c4a6e !important; /* xanh navy nhẹ */
+  font-weight: 600;           /* rõ nét hơn */
+}
+
+/* Hover nhẹ */
+.board-card a:hover {
+  color: #0369a1 !important;      /* xanh sáng hơn */
+  text-decoration: none !important;
+}
+
+/* Màu chữ nội dung trong card */
+.board-card p {
+  color: #475569; /* slate-gray đẹp */
+}
+
+/* Màu title board */
+.board-card h2 {
+  margin: 0;
+  padding: 0;
+  color: #1e3a8a;     /* xanh đậm hơn */
+  font-weight: 700;
+}

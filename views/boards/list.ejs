@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Boards - Bach Khoa Trello</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../layouts/layout'); %>
+
+  <main class="main">
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <% if (success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <section class="boards-header">
+      <h1>Your Boards</h1>
+      <form method="get" action="/boards" class="filter-form">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search boards..."
+          value="<%= search %>"
+        />
+
+        <select name="workspaceId">
+          <option value="all" <%= workspaceId === 'all' ? 'selected' : '' %>>
+            All workspaces
+          </option>
+          <% workspaces.forEach(w => { %>
+            <option
+              value="<%= w.id %>"
+              <%= workspaceId === String(w.id) ? 'selected' : '' %>>
+              <%= w.name %>
+            </option>
+          <% }) %>
+        </select>
+
+        <select name="sort">
+          <option value="created_asc" <%= sort === 'created_asc' ? 'selected' : '' %>>
+            Created date ↑
+          </option>
+          <option value="created_desc" <%= sort === 'created_desc' ? 'selected' : '' %>>
+            Created date ↓
+          </option>
+        </select>
+
+        <button type="submit" class="btn-primary">Filter</button>
+      </form>
+    </section>
+
+    <!-- FORM TẠO BOARD MỚI -->
+    <section class="board-create">
+      <h2>Create new board</h2>
+      <form method="post" action="/boards/create" class="board-form">
+        <div class="form-row">
+          <label>Name</label>
+          <input type="text" name="name" required />
+        </div>
+
+        <div class="form-row">
+          <label>Workspace</label>
+          <select name="workspaceId" required>
+            <option value="">-- Choose workspace --</option>
+            <% workspaces.forEach(w => { %>
+              <option value="<%= w.id %>"><%= w.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Description</label>
+          <textarea name="description" rows="2"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Create</button>
+      </form>
+    </section>
+
+    <!-- GRID HIỂN THỊ BOARDS -->
+    <section class="boards-grid">
+      <% if (boards.length === 0) { %>
+        <p>No boards found.</p>
+      <% } %>
+
+      <% boards.forEach(b => { %>
+        <div class="board-card">
+          <a href="/boards/<%= b.id %>" class="board-card-main">
+            <h2><%= b.name %></h2>
+            <p class="board-workspace"><%= b.workspaceName %></p>
+            <p class="board-desc"><%= b.description %></p>
+            <span class="board-date">Created at: <%= b.createdAt %></span>
+          </a>
+
+          <div class="board-card-actions">
+            <a href="/boards/<%= b.id %>/edit" class="btn-secondary">Edit</a>
+            <form method="post" action="/boards/<%= b.id %>/delete" onsubmit="return confirm('Delete this board?');">
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+  </main>
+</body>
+</html>

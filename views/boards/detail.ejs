@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= board.name %> - Bach Khoa Trello</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../layouts/layout'); %>
+
+  <main class="main board-page">
+    <section class="board-header">
+      <h1><%= board.name %></h1>
+      <p class="board-subtitle">
+        Workspace: <strong><%= workspaceName %></strong>
+      </p>
+      <% if (board.description) { %>
+        <p class="board-desc"><%= board.description %></p>
+      <% } %>
+    </section>
+
+    <section class="board-columns">
+      <% lists.forEach(list => { %>
+        <div class="column">
+          <div class="column-header">
+            <h2><%= list.name %></h2>
+          </div>
+          <div class="column-cards">
+            <% if (list.cards.length === 0) { %>
+              <p class="empty-column">No cards</p>
+            <% } %>
+            <% list.cards.forEach(card => { %>
+              <div class="card">
+                <h3><%= card.title %></h3>
+                <% if (card.description) { %>
+                  <p><%= card.description %></p>
+                <% } %>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+
+      <div class="column column-add">
+        <div class="column-header">
+          <h2>+ Add list</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
